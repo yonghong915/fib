@@ -6,12 +6,12 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import lombok.Data;
 
 @Data
-@JacksonXmlRootElement(localName = "soap:Envelope")
+@JacksonXmlRootElement(localName = "Envelope",namespace = "http://schemas.xmlsoap.org/soap/envelope/")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DcepRequest<T> {
-    @JacksonXmlProperty(localName = "soap:Header")
+    @JacksonXmlProperty(localName = "Header")
     private DcepHeader dcepHeader;
 
-    @JacksonXmlProperty(localName = "soap:Body")
+    @JacksonXmlProperty(localName = "Body",namespace = "http://schemas.xmlsoap.org/soap/envelope/203023")
     private T body;
 }
