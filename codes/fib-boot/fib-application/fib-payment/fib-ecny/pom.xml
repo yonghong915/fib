@@ -9,7 +9,6 @@
         <artifactId>fib-payment</artifactId>
         <version>0.0.1</version>
     </parent>
-
     <groupId>com.fib.ecny</groupId>
     <artifactId>fib-ecny</artifactId>
     <name>fib-ecny</name>
@@ -98,11 +97,6 @@
         <dependency>
             <groupId>jakarta.validation</groupId>
             <artifactId>jakarta.validation-api</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.hibernate.validator</groupId>
-            <artifactId>hibernate-validator</artifactId>
         </dependency>
 
         <dependency>

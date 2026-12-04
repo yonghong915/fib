@@ -6,13 +6,17 @@
         <artifactId>fib-ecny-fin-service</artifactId>
         <version>0.0.1</version>
     </parent>
-
+    <groupId>com.fib.ecny</groupId>
     <artifactId>fib-ecny-smartcontract</artifactId>
-    <packaging>jar</packaging>
+    <packaging>pom</packaging>
 
     <name>fib-ecny-smartcontract</name>
-    <url>http://maven.apache.org</url>
-
+    <url>https://maven.apache.org</url>
+    <modules>
+        <module>fib-ecny-sm-contract</module>
+        <module>fib-ecny-sm-api</module>
+        <module>fib-ecny-sm-runenv</module>
+    </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
