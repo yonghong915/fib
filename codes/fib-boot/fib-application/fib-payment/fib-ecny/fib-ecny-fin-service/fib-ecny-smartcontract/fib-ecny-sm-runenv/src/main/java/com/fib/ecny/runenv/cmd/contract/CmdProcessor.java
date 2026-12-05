@@ -2,7 +2,7 @@ package com.fib.ecny.runenv.cmd.contract;
 
 import com.fib.ecny.runenv.api.dto.action.InstructionReq;
 import com.fib.ecny.runenv.api.dto.action.InstructionRsp;
-import com.fib.ecny.runenv.api.dto.action.Transaction;
+import com.fib.ecny.runenv.storage.entity.Transaction;
 import com.fib.ecny.runenv.enums.ActionType;
 
 /**

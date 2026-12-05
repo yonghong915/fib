@@ -1,8 +1,10 @@
 package com.fib.ecny.runenv.enums;
 
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 @AllArgsConstructor
+@Getter
 public enum ActionType {
     TRANSFER(0x0000, "Transfer"),
     FUNCTION_CALL(0x0001, "FunctionCall"),

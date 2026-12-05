@@ -24,6 +24,12 @@
             <version>0.0.1</version>
             <scope>compile</scope>
         </dependency>
+
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.59.16</version>
+        </dependency>
     </dependencies>
 
 </project>

@@ -8,7 +8,7 @@
         <artifactId>fib-ecny-smartcontract</artifactId>
         <version>0.0.1</version>
     </parent>
-
+    <groupId>com.fib.ecny</groupId>
     <artifactId>fib-ecny-sm-contract</artifactId>
 
     <properties>
@@ -17,12 +17,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
-        <dependency>
-            <groupId>com.fib</groupId>
-            <artifactId>fib-ecny-sm-api</artifactId>
-            <version>0.0.1</version>
-            <scope>compile</scope>
-        </dependency>
         <dependency>
             <groupId>com.fib.ecny</groupId>
             <artifactId>fib-ecny-sm-api</artifactId>

@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/contract/template")
-
 public class TqzTplInfoController {
     private final TemplateService templateService;
 

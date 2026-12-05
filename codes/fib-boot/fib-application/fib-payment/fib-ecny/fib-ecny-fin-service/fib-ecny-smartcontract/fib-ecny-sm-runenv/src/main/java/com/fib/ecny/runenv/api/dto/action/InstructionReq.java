@@ -1,11 +1,13 @@
 package com.fib.ecny.runenv.api.dto.action;
 
-import lombok.Builder;
-import lombok.Getter;
+import lombok.*;
 
-@Getter
+@Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class InstructionReq<T> {
     private Integer actionType;
-
+    private String instructionId;
+    private T actionReq;
 }
