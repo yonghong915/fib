@@ -17,6 +17,7 @@
         <module>fib-ecny-sm-api</module>
         <module>fib-ecny-sm-runenv</module>
         <module>fib-ecny-sm-trans</module>
+        <module>fib-ecny-sm-sdk</module>
     </modules>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

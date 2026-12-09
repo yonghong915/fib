@@ -15,10 +15,14 @@ public class ContractTemplateExecutionCache {
         cache.invalidate(new TemplateCacheKey(templateId, version));
     }
 
-
-    record TemplateCacheKey(String templateId, String version) {
+    ExecutionData get(String templateId, String version) {
+        TemplateCacheKey key = new TemplateCacheKey(templateId, version);
+        return cache.getIfPresent(key);
     }
 
-    record ExecutionData() {
+    private record TemplateCacheKey(String templateId, String version) {
+    }
+
+    private record ExecutionData() {
     }
 }

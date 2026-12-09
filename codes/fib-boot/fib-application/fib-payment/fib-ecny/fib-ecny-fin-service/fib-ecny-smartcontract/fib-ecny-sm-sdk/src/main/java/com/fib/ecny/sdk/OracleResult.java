@@ -1,4 +1,4 @@
-package com.fib.ecny.runenv.env.config.sdk;
+package com.fib.ecny.sdk;
 
 import lombok.Data;
 

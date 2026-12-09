@@ -22,7 +22,12 @@
             <groupId>com.fib.ecny</groupId>
             <artifactId>fib-ecny-sm-api</artifactId>
             <version>0.0.1</version>
-            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fib.ecny</groupId>
+            <artifactId>fib-ecny-sm-sdk</artifactId>
+            <version>0.0.1</version>
         </dependency>
 
         <dependency>

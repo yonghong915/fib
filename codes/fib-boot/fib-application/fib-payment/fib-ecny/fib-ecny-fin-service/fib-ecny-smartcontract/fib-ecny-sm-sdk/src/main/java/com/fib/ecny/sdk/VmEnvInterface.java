@@ -1,4 +1,6 @@
-package com.fib.ecny.runenv.env.config.sdk;
+package com.fib.ecny.sdk;
+
+import java.util.List;
 
 public interface VmEnvInterface {
     long envGetBalance(String txId);

@@ -1,6 +1,7 @@
-package com.fib.ecny.runenv.env.config.sdk;
+package com.fib.ecny.sdk;
 
-public class VmSdk {
+public class VmSDK {
     void run(String runCtxId, byte[] wasmCode, byte[] description, byte[] sign, String funcName, VmEnvInterface vmEnvInterface) {
+
     }
 }

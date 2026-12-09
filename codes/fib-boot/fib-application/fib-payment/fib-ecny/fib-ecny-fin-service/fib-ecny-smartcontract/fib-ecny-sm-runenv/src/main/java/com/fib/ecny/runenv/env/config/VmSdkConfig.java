@@ -1,6 +1,6 @@
 package com.fib.ecny.runenv.env.config;
 
-import com.fib.ecny.sm.runenv.env.sdk.env.VmSdk;
+import com.fib.ecny.sdk.VmSDK;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 public class VmSdkConfig {
 
     @Bean
-    public VmSdk vmSdk() {
-        return new VmSdk();
+    public VmSDK vmSdk() {
+        return new VmSDK();
     }
 }
