@@ -1,4 +1,4 @@
-package com.fib.ecny.sm;
+package com.fib.ecny.sm.trans;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 

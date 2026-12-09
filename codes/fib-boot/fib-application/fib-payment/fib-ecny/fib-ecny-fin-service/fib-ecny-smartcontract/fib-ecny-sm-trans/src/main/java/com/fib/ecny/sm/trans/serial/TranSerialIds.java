@@ -1,4 +1,4 @@
-package com.fib.ecny.sm.serial;
+package com.fib.ecny.sm.trans.serial;
 
 import com.fib.ecny.GrpHdr;
 import com.fib.ecny.sm.EsbHead;

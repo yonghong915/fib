@@ -14,6 +14,13 @@ public enum ContractScenarioType {
     LOAN_CONTRACT("LoanContract", "贷款"),
     COLLECTION_CONTRACT("CollectionContract", "委托收款");
 
+    /**
+     * 智能合约场景码
+     */
     private final String code;
+
+    /**
+     * 智能合约场景描述
+     */
     private final String desc;
 }

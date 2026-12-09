@@ -29,5 +29,10 @@
             <artifactId>fib-ecny-wallet</artifactId>
             <version>0.0.1</version>
         </dependency>
+        <dependency>
+            <groupId>com.fib.ecny</groupId>
+            <artifactId>fib-ecny-sm-trans</artifactId>
+            <version>0.0.1</version>
+        </dependency>
     </dependencies>
 </project>
