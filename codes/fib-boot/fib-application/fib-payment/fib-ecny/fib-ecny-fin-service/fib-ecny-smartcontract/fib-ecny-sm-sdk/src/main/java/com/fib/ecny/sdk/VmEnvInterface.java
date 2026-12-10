@@ -1,5 +1,7 @@
 package com.fib.ecny.sdk;
 
+import com.fib.ecny.sdk.exception.VmSdkException;
+
 import java.util.List;
 
 public interface VmEnvInterface {
