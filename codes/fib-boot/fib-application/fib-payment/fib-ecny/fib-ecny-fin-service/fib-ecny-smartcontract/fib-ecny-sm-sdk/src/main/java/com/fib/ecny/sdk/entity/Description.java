@@ -10,6 +10,7 @@ import java.util.Set;
 
 @Data
 public class Description {
+    public static Api Api;
     private String syntax;
     private Contract contract;
     private VM vm;
@@ -22,12 +23,15 @@ public class Description {
         return YamlUtil.load(new ByteArrayInputStream(bytes), Description.class);
     }
 
-    private class Contract {
+    @Data
+    public static class Contract {
+        private String hash;
 
     }
 
-    private class Api {
-
+    @Data
+    private static class Api {
+        private String name;
     }
 
     private class Env {

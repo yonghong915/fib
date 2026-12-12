@@ -35,6 +35,12 @@
             <artifactId>s3</artifactId>
             <version>2.59.16</version>
         </dependency>
+        <dependency>
+            <groupId>com.fib.ecny</groupId>
+            <artifactId>fib-ecny-common-core</artifactId>
+            <version>0.0.1</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
 </project>

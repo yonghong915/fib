@@ -20,6 +20,7 @@
         <module>fib-ecny-fin-controller</module>
         <module>fib-ecny-scens</module>
         <module>fib-ecny-smartcontract</module>
+        <module>fib-ecny-message</module>
     </modules>
 
     <properties>
