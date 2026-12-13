@@ -52,3 +52,8 @@ mybatis-plus:
       update-strategy: not_null
       where-strategy: not_null
     banner: false
+ecny:
+  app:
+    org-id: 011
+    org-code: C10232301232323
+    dcep-dev: 1

@@ -19,6 +19,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+/**
+ * 统一指令执行引擎，作为所有的入口处理总管
+ */
 @Service
 public class CmdRunnerService {
     private final List<CmdProcessor> txProcessors = new ArrayList<>();
@@ -28,22 +31,23 @@ public class CmdRunnerService {
     private final ContractInstanceService contractInstanceService;
     private final ContractWalletService contractWalletService;
     private final ContractTemplateExecutionCache contractTemplateExecutionCache;
-    private final SeqNoGenerator seqNoGeneratior;
+    private final SeqNoGenerator seqNoGenerator;
 
     public CmdRunnerService(List<CmdProcessor> processors, TransactionService transactionService, ObjectMapper objectMapper, ContractInstanceService contractInstanceService,
-                            ContractWalletService contractWalletService, ContractTemplateExecutionCache contractTemplateExecutionCache, SeqNoGenerator seqNoGeneratior) {
+                            ContractWalletService contractWalletService, ContractTemplateExecutionCache contractTemplateExecutionCache, SeqNoGenerator seqNoGenerator) {
         this.transactionService = transactionService;
         this.objectMapper = objectMapper;
         this.contractInstanceService = contractInstanceService;
         this.contractWalletService = contractWalletService;
         this.contractTemplateExecutionCache = contractTemplateExecutionCache;
-        this.seqNoGeneratior = seqNoGeneratior;
+        this.seqNoGenerator = seqNoGenerator;
 
+        //遍历所有处理器，按是否需要事务记录分为两组
         for (CmdProcessor processor : processors) {
             if (processor.requiresTransaction()) {
-                txProcessors.add(processor);
+                txProcessors.add(processor);//需要事务流水的处理器(如函数调用、转账)放入txProcessors
             } else {
-                manageProcessors.add(processor);
+                manageProcessors.add(processor);//不需要事务流水的管理类处理器(如部署模板、创建实例)放入manageProcessors
             }
         }
     }
@@ -63,7 +67,13 @@ public class CmdRunnerService {
         return processor.process(req, transaction);
     }
 
-    public InstructionRsp<?> runManageCmd(InstructionReq<ContractTemplateDeployReq> req) {
+    /**
+     * 执行无状态的管理类指令（如部署模板、创建实例等）
+     *
+     * @param req
+     * @return
+     */
+    public InstructionRsp<?> runManageCmd(InstructionReq<?> req) {
         int actionTypeCode = req.getActionType();
         ActionType actionType = parseActionType(req);
         if (Objects.isNull(actionType)) {
@@ -73,15 +83,17 @@ public class CmdRunnerService {
         if (processorOpt.isEmpty()) {
             return buildUnknownActionTypeRsp(req);
         }
+        //获取匹配的处理器
         CmdProcessor processor = processorOpt.get();
-        return processor.process(req, null);//Transaciton
+        //调用处理器执行合约
+        return processor.process(req, null);//管理类指令不记录Transaction，直接传null，直接执行，无需事务流水
     }
 
-    private InstructionRsp<?> buildUnknownActionTypeRsp(InstructionReq<ContractTemplateDeployReq> req) {
+    private InstructionRsp<?> buildUnknownActionTypeRsp(InstructionReq<?> req) {
         return null;
     }
 
-    private ActionType parseActionType(InstructionReq<ContractTemplateDeployReq> req) {
+    private ActionType parseActionType(InstructionReq<?> req) {
         return ActionType.fromCode(req.getActionType());
     }
 }

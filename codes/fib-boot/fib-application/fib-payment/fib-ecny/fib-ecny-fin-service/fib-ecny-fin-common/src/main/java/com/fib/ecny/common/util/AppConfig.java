@@ -6,10 +6,10 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConfigurationProperties(prefix = "smart.contract")
+@ConfigurationProperties(prefix = "ecny.app")
 @RefreshScope
 @Data
-public class SmartContractAppConfig {
+public class AppConfig {
     private String orgId;
     private String orgCode;
     private String dcepEnv;

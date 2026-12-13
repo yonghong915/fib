@@ -11,6 +11,12 @@ public class ContractTemplateExecutionCache {
     Cache<TemplateCacheKey, ExecutionData> cache = Caffeine.newBuilder().maximumSize(1000)
             .expireAfterWrite(Duration.ofMinutes(5)).build();
 
+    /**
+     * 清除指定模板ID+版本的执行缓存
+     *
+     * @param templateId
+     * @param version
+     */
     public void invalidate(String templateId, String version) {
         cache.invalidate(new TemplateCacheKey(templateId, version));
     }

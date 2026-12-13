@@ -10,6 +10,9 @@ import com.fib.ecny.runenv.cmd.contract.CmdProcessor;
 import com.fib.ecny.runenv.enums.ActionType;
 import com.fib.ecny.runenv.service.TemplateService;
 
+/**
+ * 合约模板部署处理器:处理CONTRACT_TEMPLATE_DEPLOY指令，委托TemplateService执行模板部署
+ */
 public class ContractTemplateDeployCmdProcessor implements CmdProcessor {
     private final TemplateService templateService;
     private final ObjectMapper objectMapper;
@@ -32,15 +35,28 @@ public class ContractTemplateDeployCmdProcessor implements CmdProcessor {
     @Override
     public InstructionRsp<?> process(InstructionReq<?> instructionReq, Transaction transaction) {
         templateService.deployTemplate(convertReq(instructionReq, ContractTemplateDeployReq.class));
-
-        return InstructionRsp.<Void>builder().instructionId(instructionReq.getInstructionId()).rejectCode(ErrorCode.DCEP.SUCCESS.getCode()).msg(ErrorCode.DCEP.SUCCESS.getDesc()).build();
+        //返回成功应答
+        return InstructionRsp.<Void>builder()
+                .instructionId(instructionReq.getInstructionId())
+                .rejectCode(ErrorCode.DCEP.SUCCESS.getCode())
+                .msg(ErrorCode.DCEP.SUCCESS.getDesc()).build();
     }
 
+    /**
+     *
+     * @param req
+     * @param clazz
+     * @param <T>
+     * @return
+     */
     private <T> InstructionReq<T> convertReq(InstructionReq<?> req, Class<T> clazz) {
-        InstructionReq<T> typeReq = new InstructionReq<>();
-        typeReq.setInstructionId(req.getInstructionId());
-        typeReq.setActionType(req.getActionType());
-        typeReq.setActionReq(objectMapper.convertValue(req.getActionReq(), clazz));
-        return typeReq;
+        InstructionReq<T> typedReq = new InstructionReq<>();
+        //创建新的类型化指令请求
+        typedReq.setInstructionId(req.getInstructionId());//指令ID
+        typedReq.setActionType(req.getActionType());//操作类型
+        //将泛型actionReq转换为具体类型
+        typedReq.setActionReq(objectMapper.convertValue(req.getActionReq(), clazz));
+        //返回类型化后的指令请求
+        return typedReq;
     }
 }

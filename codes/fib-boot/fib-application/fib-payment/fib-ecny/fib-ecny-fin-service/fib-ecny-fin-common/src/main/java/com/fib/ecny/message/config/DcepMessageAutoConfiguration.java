@@ -3,7 +3,7 @@ package com.fib.ecny.message.config;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-import com.fib.ecny.common.util.SmartContractAppConfig;
+import com.fib.ecny.common.util.AppConfig;
 import com.fib.ecny.message.annottion.DcepMessage;
 import com.fib.ecny.message.codec.JacksonXmlMessageCodec;
 import com.fib.ecny.message.codec.MessageCodec;
@@ -36,7 +36,7 @@ import java.util.List;
 
 @AutoConfiguration(after = DcepMessageSupportAutoConfiguration.class)
 @EnableConfigurationProperties(DcepMessageProperties.class)
-@Import(SmartContractAppConfig.class)
+@Import(AppConfig.class)
 @Slf4j
 public class DcepMessageAutoConfiguration {
     @Bean
@@ -90,8 +90,8 @@ public class DcepMessageAutoConfiguration {
     }
 
     @Bean
-    @ConditionalOnBean({SequenceProvider.class, SmartContractAppConfig.class, SeqNoGenerator.class})
-    public DcepIdGenerator dcepIdGenerator(SequenceProvider sequenceProvider, SmartContractAppConfig props, SeqNoGenerator seqNoGenerator) {
+    @ConditionalOnBean({SequenceProvider.class, AppConfig.class, SeqNoGenerator.class})
+    public DcepIdGenerator dcepIdGenerator(SequenceProvider sequenceProvider, AppConfig props, SeqNoGenerator seqNoGenerator) {
         return new DcepIdGenerator(sequenceProvider, seqNoGenerator, props.getOrgId(), props.getDcepEnv());
     }
 
@@ -104,7 +104,7 @@ public class DcepMessageAutoConfiguration {
 
     @Bean
     @ConditionalOnBean({MessageLogStore.class, MessageTransport.class, DcepIdGenerator.class})
-    public OutboundMessagePipeline outboundMessagePipeline(MessageCodec codec, DcepMessageRegistry registry, Validator validator, MessageLogStore logStore, MessageTransport messageTransport, DcepIdGenerator idGenerator, SmartContractAppConfig props) {
+    public OutboundMessagePipeline outboundMessagePipeline(MessageCodec codec, DcepMessageRegistry registry, Validator validator, MessageLogStore logStore, MessageTransport messageTransport, DcepIdGenerator idGenerator, AppConfig props) {
         return new OutboundMessagePipeline(codec, registry, validator, logStore, messageTransport, idGenerator, props.getOrgCode());
 
     }
