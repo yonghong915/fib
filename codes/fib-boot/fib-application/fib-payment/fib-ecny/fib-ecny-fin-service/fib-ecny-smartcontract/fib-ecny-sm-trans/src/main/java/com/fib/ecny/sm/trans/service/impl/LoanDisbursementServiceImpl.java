@@ -4,7 +4,7 @@ import com.fib.ecny.sm.trans.service.LoanDisbursementService;
 
 public class LoanDisbursementServiceImpl implements LoanDisbursementService {
     @Override
-    public void executeLoanDisbursement() {
+    public void executeLoanDisbursement(String body,String ids) {
 
     }
 
